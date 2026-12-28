@@ -13,7 +13,7 @@ body {
 }
 
 .container {
-    max-width: 550px;
+    max-width: 600px;
     margin: auto;
     background: white;
     padding: 35px;
@@ -33,12 +33,60 @@ h1 {
     margin-bottom: 30px;
 }
 
-.input-group {
-    display: flex;
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
     gap: 10px;
 }
 
-input {
+.stats div {
+    background: #f1f5f9;
+    border-radius: 10px;
+    padding: 15px 5px;
+    text-align: center;
+}
+
+.stats span {
+    display: block;
+    font-size: 13px;
+    color: #64748b;
+}
+
+.stats strong {
+    display: block;
+    font-size: 28px;
+    margin-top: 8px;
+    color: #2563eb;
+}
+
+.progress {
+    height: 10px;
+    background: #e2e8f0;
+    border-radius: 10px;
+    margin-top: 20px;
+    overflow: hidden;
+}
+
+#progressBar {
+    width: 0%;
+    height: 100%;
+    background: #22c55e;
+    transition: width 0.3s;
+}
+
+#progressText {
+    text-align: right;
+    font-size: 13px;
+    color: #64748b;
+}
+
+.input-group {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+#taskInput {
     flex: 1;
     min-width: 0;
     padding: 12px;
@@ -51,13 +99,30 @@ button {
     background: #2563eb;
     color: white;
     border: none;
-    padding: 12px 20px;
+    padding: 12px 18px;
     border-radius: 8px;
     cursor: pointer;
 }
 
 button:hover {
-    background: #1d4ed8;
+    opacity: 0.85;
+}
+
+.filters {
+    display: flex;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.filter {
+    flex: 1;
+    background: #e2e8f0;
+    color: #475569;
+}
+
+.filter.active {
+    background: #2563eb;
+    color: white;
 }
 
 ul {
@@ -67,10 +132,40 @@ ul {
 }
 
 li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
     background: #f1f5f9;
-    padding: 15px;
+    padding: 12px;
     margin-bottom: 10px;
     border-radius: 8px;
+}
+
+li span {
+    flex: 1;
+    overflow-wrap: anywhere;
+}
+
+li.completed span {
+    text-decoration: line-through;
+    color: #94a3b8;
+}
+
+li input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    accent-color: #22c55e;
+}
+
+.delete-btn {
+    background: #ef4444;
+    padding: 8px 12px;
+}
+
+.empty {
+    justify-content: center;
+    color: #94a3b8;
 }
 
 footer {
